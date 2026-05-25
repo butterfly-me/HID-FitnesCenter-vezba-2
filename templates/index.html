@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="mk">
+<head>
+    <meta charset="UTF-8">
+    <title>Фитнес Центар - Тренинзи</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+
+<div class="container mt-5">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h1 class="text-primary">Достапни Тренинзи</h1>
+        <a href="{% url 'add' %}" class="btn btn-success">+ Додај нов тренинг</a>
+    </div>
+
+    <div class="row">
+        {% for training in trainings %}
+        <div class="col-md-4 mb-4">
+            <div class="card h-100 shadow-sm">
+                {% if training.image %}
+                    <img src="{{ training.image.url }}" class="card-img-top" alt="{{ training.title }}" style="height: 200px; object-fit: cover;">
+                {% endif %}
+                <div class="card-body">
+                    <h5 class="card-title">{{ training.title }}</h5>
+                    <p class="card-text text-muted">Тренер: {{ training.trainer }}</p>
+                    <p class="card-text">Цена: <strong>{{ training.price }} ден.</strong></p>
+                    <a href="{% url 'details' training.id %}" class="btn btn-outline-primary w-100">Види детали</a>
+                </div>
+            </div>
+        </div>
+        {% empty %}
+        <div class="col-12">
+            <div class="alert alert-info text-center">Моментално нема внесено ниту еден тренинг.</div>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+
+</body>
+</html>
